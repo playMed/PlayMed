@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayMed — Health × Performance × Sport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Familjen+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #FF4502;
+    --mauve: #DCBBFF;
+    --lime: #C2FF01;
+    --blue: #0044FF;
+    --black: #000000;
+    --black-soft: #0a0a0a;
+    --black-card: #111111;
+    --grey-line: #1f1f1f;
+    --cream: #f5f1e8;
+    --muted: rgba(245,241,232,0.55);
+    --muted-2: rgba(245,241,232,0.35);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Familjen Grotesk', sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* Grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    z-index: 999;
+  }
+
+  /* ─────────────── PROGRESS BAR ─────────────── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--lime);
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* ─────────────── NAV ─────────────── */
+  nav.top-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(245,241,232,0.06);
+  }
+  .nav-logo {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transform: skewX(-6deg);
+    display: inline-block;
+  }
+  .nav-logo .red { color: var(--red); font-style: italic; }
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .nav-links a {
+    color: var(--muted);
+    transition: color 0.25s ease;
+    position: relative;
+    padding: 4px 0;
+  }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--lime);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 8px 14px;
+    background: var(--lime);
+    color: var(--black);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+  .nav-cta:hover { transform: scale(1.04); }
+
+  /* ─────────────── HERO ─────────────── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 110px 2rem 2rem;
+    overflow: hidden;
+  }
+  .hero::before, .hero::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero::before {
+    width: 55vw; height: 55vw;
+    top: -10%; right: -15%;
+    background: var(--red);
+    opacity: 0.45;
+    animation: float 9s ease-in-out infinite;
+  }
+  .hero::after {
+    width: 45vw; height: 45vw;
+    bottom: -20%; left: -10%;
+    background: var(--blue);
+    opacity: 0.35;
+    animation: float 11s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(40px,-30px); }
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    z-index: 2;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .hero-top .lime { color: var(--lime); }
+  .hero-top .right { text-align: right; }
+
+  .hero-center {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 0;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--mauve);
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    margin-bottom: 1.75rem;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 0.2s;
+  }
+  .hero-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(5rem, 18vw, 16rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+  }
+  .hero-title .play {
+    display: inline-block;
+    opacity: 0;
+    animation: slideUp 0.9s cubic-bezier(.2,.7,.2,1) forwards 0.4s;
+  }
+  .hero-title .med {
+    color: var(--red);
+    font-style: italic;
+    display: inline-block;
+    transform: skewX(-8deg) translateY(60px);
+    opacity: 0;
+    animation: slideMed 0.9s cubic-bezier(.2,.7,.2,1) forwards 0.7s;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(60px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideMed {
+    from { opacity: 0; transform: skewX(-8deg) translateY(60px); }
+    to { opacity: 1; transform: skewX(-8deg) translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .hero-tagline {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    color: rgba(245,241,232,0.75);
+    max-width: 560px;
+    line-height: 1.5;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 1s;
+  }
+  .hero-tagline strong { color: var(--cream); font-weight: 600; }
+
+  .hero-pills {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 1.2s;
+  }
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 7px 14px;
+    border: 1px solid rgba(245,241,232,0.2);
+    border-radius: 999px;
+    color: rgba(245,241,232,0.75);
+  }
+  .pill.lime { border-color: var(--lime); color: var(--lime); }
+  .pill.mauve { border-color: var(--mauve); color: var(--mauve); }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 2;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .hero-bottom .big-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 3.2rem;
+    line-height: 1;
+    color: var(--red);
+    letter-spacing: -0.02em;
+  }
+  .scroll-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--mauve);
+  }
+  .scroll-indicator::after {
+    content: '↓';
+    font-size: 1.1rem;
+    animation: bounce 1.5s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ─────────────── INTRO CARDS / SECTION MENU ─────────────── */
+  .menu {
+    padding: 6rem 2rem 4rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .menu-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .menu-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .menu-title .red { color: var(--red); font-style: italic; }
+  .menu-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    max-width: 320px;
+    text-align: right;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .menu-card {
+    background: var(--black-card);
+    border: 1px solid rgba(245,241,232,0.08);
+    padding: 1.5rem 1.5rem 1.75rem;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(.2,.7,.2,1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 220px;
+  }
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--lime);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+  .menu-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(194,255,1,0.4);
+  }
+  .menu-card:hover::before { transform: scaleX(1); }
+  .menu-card.mauve::before { background: var(--mauve); }
+  .menu-card.mauve:hover { border-color: rgba(220,187,255,0.5); }
+  .menu-card.red::before { background: var(--red); }
+  .menu-card.red:hover { border-color: rgba(255,69,2,0.5); }
+  .menu-card.blue::before { background: var(--blue); }
+  .menu-card.blue:hover { border-color: rgba(0,68,255,0.5); }
+
+  .menu-card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted-2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .menu-card-num::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--lime);
+  }
+  .menu-card.mauve .menu-card-num::before { background: var(--mauve); }
+  .menu-card.red .menu-card-num::before { background: var(--red); }
+  .menu-card.blue .menu-card-num::before { background: var(--blue); }
+
+  .menu-card-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+  }
+  .menu-card-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .menu-card-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .menu-card.mauve .menu-card-cta { color: var(--mauve); }
+  .menu-card.red .menu-card-cta { color: var(--red); }
+  .menu-card.blue .menu-card-cta { color: var(--cream); }
+  .menu-card-cta .arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+  .menu-card:hover .arrow { transform: translateX(8px); }
+
+  /* ─────────────── SECTIONS ─────────────── */
+  .section {
+    padding: 7rem 2rem;
+    position: relative;
+    border-top: 1px solid var(--grey-line);
+  }
+  .section-inner { max-width: 1280px; margin: 0 auto; }
+  .section-head { margin-bottom: 3.5rem; }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-num::before {
+    content: '';
+    width: 28px; height: 1px; background: var(--lime);
+  }
+  .section-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title .red { color: var(--red); font-style: italic; }
+  .section-title .lime { color: var(--lime); font-style: italic; }
+  .section-title .mauve { color: var(--mauve); font-style: italic; }
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 640px;
+    line-height: 1.65;
+    margin-top: 1.25rem;
+  }
+
+  /* ─────────────── SECTION 01 — MARKET ─────────────── */
+  .section.market { background: var(--black); }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--grey-line);
+    border: 1px solid var(--grey-line);
+    margin-bottom: 4rem;
+  }
+  .kpi {
+    background: var(--black-card);
+    padding: 2rem 1.5rem;
+    transition: background 0.3s ease;
+  }
+  .kpi:hover { background: var(--black-soft); }
+  .kpi-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.85rem;
+  }
+  .kpi-value {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .kpi-value .unit {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-left: 0.3rem;
+  }
+  .kpi.lime .kpi-value { color: var(--lime); }
+  .kpi.red .kpi-value { color: var(--red); }
+  .kpi.mauve .kpi-value { color: var(--mauve); }
+  .kpi-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .market-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .market-block {
+    border: 1px solid var(--grey-line);
+    background: var(--black-card);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s ease;
+  }
+  .market-block:hover { border-color: rgba(194,255,1,0.3); }
+  .market-block h4 {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin-bottom: 1rem;
+    color: var(--cream);
+  }
+  .market-block h4 .accent { color: var(--lime); }
+  .market-block p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 0.8rem;
+  }
+  .market-block ul {
+    list-style: none;
+    margin-top: 1rem;
+  }
+  .market-block li {
+    font-size: 0.9rem;
+    color: rgba(245,241,232,0.8);
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--grey-line);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .market-block li::before {
+    content: '→';
+    color: var(--lime);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ─── SPAIN PARTNERSHIP — Highlight feature ─── */
+  .spain-partnership {
+    background: linear-gradient(135deg, var(--black-card) 0%, var(--black) 100%);
+    border: 1px solid var(--lime);
+    padding: 3.5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    margin-top: 2rem;
+  }
+  .spain-partnership::before {
+    content: '🇪🇸';
+    position: absolute;
+    top: -2rem;
+    right: -1rem;
+    font-size: 12rem;
+    opacity: 0.04;
+    transform: rotate(-15deg);
+  }
+  .spain-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    padding: 5px 10px;
+    border: 1px solid var(--lime);
+    display: inline-block;
+  }
+  .spain-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    max-width: 700px;
+  }
+  .spain-title .lime { color: var(--lime); font-style: italic; }
+  .spain-intro {
+    font-size: 1rem;
+    color: rgba(245,241,232,0.8);
+    max-width: 720px;
+    line-height: 1.65;
+    margin-bottom: 2.5rem;
+  }
+
+  .spain-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .step {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--grey-line);
+    padding: 1.5rem 1.25rem;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .step:hover {
+    border-color: var(--lime);
+    transform: translateY(-3px);
+  }
+  .step-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--lime);
+    margin-bottom: 0.75rem;
+  }
+  .step-title {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    color: var(--cream);
+  }
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .spain-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .spain-stat {
+    border-left: 2px solid var(--lime);
+    padding: 0.5rem 1rem;
+  }
+  .spain-stat-value {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .spain-stat-value .lime { color: var(--lime); }
+  .spain-stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .spain-value {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .value-card {
+    background: rgba(194,255,1,0.04);
+    border: 1px solid rgba(194,255,1,0.15);
+    padding: 1.25rem;
+  }
+  .value-card .who {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+  .value-card .what {
+    font-size: 0.88rem;
+    color: rgba(245,241,232,0.85);
+    line-height: 1.5;
+  }
+
+  /* ─────────────── SECTION 02 — STORY ─────────────── */
+  .section.story { background: var(--black-soft); }
+  .story-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .story-text h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.2rem;
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .story-text h3 .red { color: var(--red); font-style: italic; }
+  .story-text h3 .mauve { color: var(--mauve); font-style: italic; }
+  .story-text p {
+    font-size: 1rem;
+    color: rgba(245,241,232,0.8);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+  .story-text p strong { color: var(--lime); font-weight: 600; }
+  .story-text p .mauve-text { color: var(--mauve); font-weight: 600; }
+
+  .story-quote {
+    border-left: 3px solid var(--red);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    margin: 2rem 0;
+    font-family: 'Anton', sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .story-quote .accent { color: var(--red); font-style: italic; }
+
+  .impact-panel {
+    background: var(--black-card);
+    border: 1px solid var(--grey-line);
+    padding: 2rem;
+    position: sticky;
+    top: 90px;
+  }
+  .impact-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--mauve);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    padding: 5px 10px;
+    border: 1px solid var(--mauve);
+    display: inline-block;
+  }
+  .impact-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .impact-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .impact-list li {
+    border-top: 1px solid var(--grey-line);
+    padding-top: 1rem;
+  }
+  .impact-list .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+  .impact-list .desc {
+    font-size: 0.88rem;
+    color: rgba(245,241,232,0.85);
+    line-height: 1.55;
+  }
+
+  .values-row {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--grey-line);
+    border: 1px solid var(--grey-line);
+  }
+  .value-block {
+    background: var(--black-card);
+    padding: 1.75rem 1.25rem;
+    text-align: left;
+    transition: background 0.3s ease;
+  }
+  .value-block:hover { background: var(--black); }
+  .value-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+  .value-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .value-name.lime { color: var(--lime); }
+  .value-name.mauve { color: var(--mauve); }
+  .value-name.red { color: var(--red); }
+  .value-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ─────────────── SECTION 03 — COMMERCIAL ─────────────── */
+  .section.commercial { background: var(--black); }
+  .commercial-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--grey-line);
+  }
+  .tab-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active {
+    color: var(--lime);
+    border-bottom-color: var(--lime);
+  }
+  .tab-btn.mauve.active { color: var(--mauve); border-bottom-color: var(--mauve); }
+
+  .tab-panel { display: none; animation: fadeIn 0.4s ease; }
+  .tab-panel.active { display: block; }
+
+  .pitch-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .pitch-block {
+    border: 1px solid var(--grey-line);
+    padding: 2rem;
+    background: var(--black-card);
+  }
+  .pitch-block.feat { border-color: var(--lime); }
+  .pitch-block.feat.mauve { border-color: var(--mauve); }
+  .pitch-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+  }
+  .pitch-block.feat.mauve .pitch-label { color: var(--mauve); }
+  .pitch-h {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.8rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .pitch-block p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--grey-line);
+    border: 1px solid var(--grey-line);
+    margin-bottom: 3rem;
+  }
+  .feature-cell {
+    background: var(--black-card);
+    padding: 1.5rem;
+  }
+  .feat-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--black);
+    font-family: 'Anton', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+  .feature-cell.mauve .feat-icon { background: var(--mauve); }
+  .feature-cell h5 {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .feature-cell p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Pricing */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 3rem 0;
+  }
+  .plan {
+    background: var(--black-card);
+    border: 1px solid var(--grey-line);
+    padding: 2rem 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .plan:hover { transform: translateY(-4px); border-color: rgba(194,255,1,0.4); }
+  .plan.featured {
+    border-color: var(--lime);
+    background: linear-gradient(180deg, rgba(194,255,1,0.04), var(--black-card));
+  }
+  .plan.featured::before {
+    content: 'Recommandé';
+    position: absolute;
+    top: -10px; left: 1.5rem;
+    background: var(--lime);
+    color: var(--black);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 4px 10px;
+  }
+  .plan-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .plan-price {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--lime);
+    margin: 1rem 0 0.5rem;
+  }
+  .plan-price .small {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-left: 0.3rem;
+  }
+  .plan-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+  }
+  .plan ul {
+    list-style: none;
+    border-top: 1px solid var(--grey-line);
+    padding-top: 1rem;
+  }
+  .plan li {
+    font-size: 0.85rem;
+    padding: 0.4rem 0;
+    color: rgba(245,241,232,0.85);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .plan li::before {
+    content: '✓';
+    color: var(--lime);
+    font-weight: 700;
+  }
+
+  /* ─────────────── SECTION 04 — APP MOCKUPS ─────────────── */
+  .section.app { background: var(--black-soft); }
+  .mockup-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 5rem;
+  }
+  .mockup-layout.reverse {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mockup-layout.reverse .mockup-text { order: 2; }
+  .mockup-layout.reverse .phone-wrap { order: 1; }
+
+  .mockup-text .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 5px 10px;
+    border: 1px solid var(--lime);
+    display: inline-block;
+    margin-bottom: 1.25rem;
+  }
+  .mockup-text .badge.mauve { color: var(--mauve); border-color: var(--mauve); }
+  .mockup-text h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .mockup-text h3 .lime { color: var(--lime); font-style: italic; }
+  .mockup-text h3 .mauve { color: var(--mauve); font-style: italic; }
+  .mockup-text > p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+    max-width: 480px;
+  }
+
+  .feat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .feat-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 0.85rem 1rem;
+    background: var(--black-card);
+    border-left: 2px solid var(--lime);
+    transition: border-left-width 0.25s ease;
+  }
+  .feat-list.mauve li { border-left-color: var(--mauve); }
+  .feat-list li:hover { border-left-width: 6px; }
+  .feat-list .ic {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--lime);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .feat-list.mauve .ic { color: var(--mauve); }
+  .feat-list .txt {
+    font-size: 0.9rem;
+    color: rgba(245,241,232,0.85);
+    line-height: 1.5;
+  }
+  .feat-list .txt strong { color: var(--cream); font-weight: 600; }
+
+  /* Phone mockup */
+  .phone-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+  }
+  .phone {
+    width: 280px;
+    height: 580px;
+    background: #111;
+    border-radius: 40px;
+    border: 2px solid #2a2a2a;
+    padding: 14px;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,241,232,0.05);
+    transform: rotateY(-8deg) rotateX(3deg);
+    transition: transform 0.5s ease;
+  }
+  .phone:hover { transform: rotateY(-3deg) rotateX(0deg) translateY(-6px); }
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    width: 100px; height: 20px;
+    background: #000;
+    border-radius: 0 0 14px 14px;
+    z-index: 2;
+  }
+  .phone-screen {
+    width: 100%; height: 100%;
+    background: var(--black);
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* PHONE — Athlete app */
+  .app-top {
+    padding: 28px 16px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .app-greeting {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .app-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-top: 2px;
+  }
+  .app-name .red { color: var(--red); font-style: italic; }
+  .app-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Anton', sans-serif;
+    font-size: 0.85rem;
+  }
+  .app-body {
+    flex: 1;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .form-card {
+    background: linear-gradient(135deg, var(--lime), #95cb00);
+    border-radius: 14px;
+    padding: 14px;
+    color: var(--black);
+    position: relative;
+  }
+  .form-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+  .form-value {
+    font-family: 'Anton', sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .form-value .small {
+    font-size: 0.9rem;
+    margin-left: 4px;
+  }
+  .form-bars {
+    display: flex;
+    gap: 3px;
+    margin-top: 10px;
+    align-items: flex-end;
+    height: 40px;
+  }
+  .form-bars .bar {
+    flex: 1;
+    background: var(--black);
+    border-radius: 2px;
+    opacity: 0.6;
+  }
+  .form-bars .bar:nth-child(1) { height: 50%; }
+  .form-bars .bar:nth-child(2) { height: 70%; }
+  .form-bars .bar:nth-child(3) { height: 60%; }
+  .form-bars .bar:nth-child(4) { height: 85%; }
+  .form-bars .bar:nth-child(5) { height: 75%; }
+  .form-bars .bar:nth-child(6) { height: 95%; opacity: 1; }
+  .form-bars .bar:nth-child(7) { height: 90%; opacity: 1; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .stat-mini {
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .stat-mini .lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .stat-mini .val {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.4rem;
+    line-height: 1;
+    margin-top: 4px;
+    color: var(--cream);
+  }
+  .stat-mini .val.mauve { color: var(--mauve); }
+  .stat-mini .val.lime { color: var(--lime); }
+
+  .injury-card {
+    background: rgba(255,69,2,0.1);
+    border: 1px solid rgba(255,69,2,0.4);
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .injury-card .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .injury-card .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .injury-card .pct {
+    font-family: 'Anton', sans-serif;
+    font-size: 0.85rem;
+    color: var(--red);
+  }
+  .injury-card .name {
+    font-size: 0.7rem;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 65%;
+    background: var(--red);
+    border-radius: 2px;
+  }
+
+  /* PHONE — Medical app */
+  .app-top.mauve { border-bottom: 1px solid #2a1f30; }
+  .app-name.mauve .mauve { color: var(--mauve); font-style: italic; }
+  .app-avatar.mauve { background: var(--mauve); }
+
+  .schedule-day {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .day-cell {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+  }
+  .day-cell .dow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.5rem;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .day-cell .num {
+    font-family: 'Anton', sans-serif;
+    font-size: 0.85rem;
+    color: var(--cream);
+  }
+  .day-cell.active {
+    background: var(--mauve);
+  }
+  .day-cell.active .dow,
+  .day-cell.active .num { color: var(--black); }
+  .day-cell.off { opacity: 0.4; }
+
+  .appt {
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--mauve);
+  }
+  .appt.lime { border-left-color: var(--lime); }
+  .appt .time {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--mauve);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 3px;
+  }
+  .appt.lime .time { color: var(--lime); }
+  .appt .who {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 0.78rem;
+    color: var(--cream);
+    font-weight: 500;
+  }
+  .appt .what {
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Capabilities (4-pillar block at end of mockup section) */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--grey-line);
+    border: 1px solid var(--grey-line);
+    margin-top: 4rem;
+  }
+  .pillar {
+    background: var(--black);
+    padding: 1.75rem 1.5rem;
+    transition: background 0.3s ease;
+  }
+  .pillar:hover { background: var(--black-card); }
+  .pillar .num {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--lime);
+    margin-bottom: 0.5rem;
+  }
+  .pillar:nth-child(2) .num { color: var(--mauve); }
+  .pillar:nth-child(3) .num { color: var(--red); }
+  .pillar:nth-child(4) .num { color: var(--blue); filter: brightness(1.4); }
+  .pillar h6 {
+    font-family: 'Anton', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .pillar p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ─────────────── SECTION 05 — BRAND ─────────────── */
+  .section.brand { background: var(--cream); color: var(--black); border-top-color: var(--cream); }
+  .section.brand .section-num { color: var(--red); }
+  .section.brand .section-num::before { background: var(--red); }
+  .section.brand .section-title { color: var(--black); }
+  .section.brand .section-lead { color: rgba(0,0,0,0.65); }
+
+  .brand-logos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0 3rem;
+    border: 1px solid var(--black);
+  }
+  .logo-cell {
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--black);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-cell:last-child { border-right: none; }
+  .logo-cell.dark { background: var(--black); color: var(--cream); }
+  .logo-cell.lime { background: var(--lime); color: var(--black); }
+  .logo-cell.cream { background: var(--cream); color: var(--black); }
+
+  .brand-logo {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    transform: skewX(-6deg);
+    letter-spacing: -0.01em;
+  }
+  .brand-logo .red { color: var(--red); font-style: italic; }
+  .logo-cell.dark .brand-logo .red { color: var(--red); }
+  .logo-cell.lime .brand-logo .red { color: var(--red); }
+
+  .logo-tag {
+    position: absolute;
+    bottom: 1rem; left: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .palette-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-bottom: 3rem;
+    border: 1px solid var(--black);
+  }
+  .swatch {
+    aspect-ratio: 3/4;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--black);
+    transition: transform 0.35s ease;
+    cursor: pointer;
+  }
+  .swatch:last-child { border-right: none; }
+  .swatch:hover { transform: scale(1.04); z-index: 5; }
+  .swatch-name {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.8rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  .swatch-hex {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+  .swatch-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+    opacity: 0.7;
+  }
+  .sw-red { background: var(--red); color: var(--cream); }
+  .sw-mauve { background: var(--mauve); color: var(--black); }
+  .sw-lime { background: var(--lime); color: var(--black); }
+  .sw-blue { background: var(--blue); color: var(--cream); }
+  .sw-black { background: var(--black); color: var(--cream); }
+
+  .typo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .typo-card {
+    border: 1px solid var(--black);
+    padding: 1.5rem;
+    background: var(--cream);
+  }
+  .typo-card .role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(0,0,0,0.6);
+    margin-bottom: 0.5rem;
+  }
+  .typo-card .name {
+    font-family: 'Anton', sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .typo-card .sample {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: rgba(0,0,0,0.75);
+    margin-bottom: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0,0,0,0.15);
+  }
+  .typo-card.t-anton .name { font-family: 'Anton', sans-serif; }
+  .typo-card.t-anton .sample { font-family: 'Anton', sans-serif; font-size: 1.8rem; line-height: 1; text-transform: uppercase; color: var(--black); }
+  .typo-card.t-fg .sample { font-family: 'Familjen Grotesk', sans-serif; }
+  .typo-card.t-mono .sample { font-family: 'DM Mono', monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* Video / Storyboard */
+  .video-section {
+    background: var(--black);
+    color: var(--cream);
+    border: 1px solid var(--black);
+    padding: 3rem 2.5rem;
+    margin-top: 3rem;
+  }
+  .video-h {
+    font-family: 'Anton', sans-serif;
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    line-height: 1;
+  }
+  .video-h .red { color: var(--red); font-style: italic; }
+
+  .scenes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--grey-line);
+    border: 1px solid var(--grey-line);
+  }
+  .scene {
+    background: var(--black-card);
+    padding: 1.25rem 1rem;
+    aspect-ratio: 3/4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .scene:hover { transform: scale(1.02); z-index: 2; }
+  .scene-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .scene-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .scene-title .red { color: var(--red); font-style: italic; }
+  .scene-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* Video player block */
+  .video-frame {
+    width: 100%;
+    border: 1px solid var(--grey-line);
+    background: var(--black);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  .video-frame video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .video-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--grey-line);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    background: var(--black-soft);
+  }
+  .video-meta .duration { color: var(--lime); }
+
+  /* Tone of voice */
+  .tone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .tone-block {
+    border: 1px solid var(--black);
+    padding: 2rem;
+    background: var(--cream);
+  }
+  .tone-block.dark { background: var(--black); color: var(--cream); }
+  .tone-block h5 {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .tone-block.dark h5 .lime { color: var(--lime); }
+  .tone-block ul { list-style: none; }
+  .tone-block li {
+    padding: 0.6rem 0;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.92rem;
+  }
+  .tone-block.dark li { border-top-color: rgba(245,241,232,0.1); }
+  .tone-block li::before {
+    content: '→';
+    color: var(--red);
+    font-family: 'DM Mono', monospace;
+  }
+  .tone-block.dark li::before { color: var(--lime); }
+
+  /* ─────────────── FOOTER ─────────────── */
+  footer {
+    background: var(--black);
+    padding: 5rem 2rem 3rem;
+    border-top: 1px solid var(--grey-line);
+    text-align: center;
+  }
+  .foot-logo {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    transform: skewX(-6deg);
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+  .foot-logo .red { color: var(--red); font-style: italic; }
+  .foot-tag {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+  }
+  .foot-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted-2);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    border-top: 1px solid var(--grey-line);
+    padding-top: 2rem;
+    max-width: 800px;
+    margin: 2rem auto 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─────────────── RESPONSIVE ─────────────── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .market-grid, .story-layout, .mockup-layout, .mockup-layout.reverse, .pitch-layout, .pricing-grid, .typo-grid, .tone-grid { grid-template-columns: 1fr; }
+    .mockup-layout.reverse .mockup-text { order: 0; }
+    .mockup-layout.reverse .phone-wrap { order: 0; }
+    .values-row, .pillars { grid-template-columns: repeat(2,1fr); }
+    .spain-flow { grid-template-columns: repeat(2, 1fr); }
+    .palette-row, .brand-logos { grid-template-columns: 1fr 1fr; }
+    .swatch, .logo-cell { border-right: 0; border-bottom: 1px solid var(--black); }
+    .impact-panel { position: static; }
+  }
+  @media (max-width: 600px) {
+    nav.top-nav { padding: 0 1rem; }
+    .nav-cta { font-size: 0.62rem; padding: 6px 10px; }
+    .hero, .menu, .section { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .section { padding-top: 5rem; padding-bottom: 5rem; }
+    .menu-head { flex-direction: column; align-items: flex-start; }
+    .menu-sub { text-align: left; }
+    .pillars { grid-template-columns: 1fr 1fr; }
+    .palette-row, .brand-logos { grid-template-columns: 1fr; }
+    .spain-partnership { padding: 2rem 1.5rem; }
+    .spain-flow { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="top-nav">
+  <div class="nav-logo">PLAY<span class="red">MED</span>.</div>
+  <div class="nav-links">
+    <a href="#market">01 · Marché</a>
+    <a href="#story">02 · Histoire</a>
+    <a href="#commercial">03 · Commercial</a>
+    <a href="#app">04 · App</a>
+    <a href="#brand">05 · Identité</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Explorer →</button>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <div>PlayMed / 2026</div>
+      <div class="lime">Health × Performance × Sport</div>
+    </div>
+    <div class="right">
+      <div>Master 2 · Marketing Digital</div>
+      <div>Projet entreprise</div>
+    </div>
+  </div>
+
+  <div class="hero-center">
+    <div class="hero-eyebrow">— La passerelle sport / santé —</div>
+    <h1 class="hero-title">
+      <span class="play">PLAY</span><span class="med">MED.</span>
+    </h1>
+    <p class="hero-tagline">
+      <strong>PlayMed</strong> — la plateforme qui connecte les clubs sportifs semi‑pros et les professionnels de santé du sport. Pour soigner mieux. Performer plus. Et faire durer les carrières.
+    </p>
+    <div class="hero-pills">
+      <span class="pill lime">+ 360 000 clubs ciblés</span>
+      <span class="pill mauve">+ 16M de licenciés</span>
+      <span class="pill">Entreprise à impact</span>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div>
+      <div>Pilote</div>
+      <div class="big-num">26</div>
+      <div>Lancement Q3</div>
+    </div>
+    <div class="scroll-indicator">Scroll pour explorer</div>
+    <div class="right">
+      <div>5 chapitres</div>
+      <div>1 mission</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ INTRO MENU ═══════════ -->
+<section class="menu">
+  <div class="menu-head">
+    <h2 class="menu-title">5 chapitres.<br><span class="red">Une plateforme.</span></h2>
+    <div class="menu-sub">Clique sur une carte pour plonger dans le chapitre — chaque section vit ci‑dessous.</div>
+  </div>
+
+  <div class="menu-grid">
+    <a class="menu-card" href="#market">
+      <div class="menu-card-num">01 · Marché</div>
+      <div class="menu-card-title">Étude de marché</div>
+      <p class="menu-card-desc">Marché santé du sport, positionnement, business model et notre partenariat exclusif avec les écoles de kiné/ostéo en Espagne.</p>
+      <div class="menu-card-cta">Voir le dossier <span class="arrow">→</span></div>
+    </a>
+
+    <a class="menu-card mauve" href="#story">
+      <div class="menu-card-num">02 · Brand</div>
+      <div class="menu-card-title">L'histoire & l'impact</div>
+      <p class="menu-card-desc">Qui je suis, pourquoi PlayMed, et comment on construit une entreprise à mission au croisement de la santé et du sport.</p>
+      <div class="menu-card-cta">Lire l'histoire <span class="arrow">→</span></div>
+    </a>
+
+    <a class="menu-card red" href="#commercial">
+      <div class="menu-card-num">03 · Sales</div>
+      <div class="menu-card-title">Argumentaire</div>
+      <p class="menu-card-desc">Pourquoi un club s'abonne. Pourquoi un jeune praticien rejoint. Pricing, ROI, facteurs clés de succès, value proposition complète.</p>
+      <div class="menu-card-cta">Voir le pitch <span class="arrow">→</span></div>
+    </a>
+
+    <a class="menu-card blue" href="#app">
+      <div class="menu-card-num">04 · Produit</div>
+      <div class="menu-card-title">L'app PlayMed</div>
+      <p class="menu-card-desc">Mockups, fonctionnalités, version joueur/joueuse et version staff médical. Le terrain dans la poche.</p>
+      <div class="menu-card-cta">Tester l'app <span class="arrow">→</span></div>
+    </a>
+
+    <a class="menu-card" href="#brand" style="grid-column: span 1;">
+      <div class="menu-card-num">05 · DA</div>
+      <div class="menu-card-title">Identité visuelle</div>
+      <p class="menu-card-desc">Logos, palette, typographies, ton de marque, direction artistique et storyboard de la vidéo promo.</p>
+      <div class="menu-card-cta">Découvrir la marque <span class="arrow">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 01 — MARKET ═══════════ -->
+<section class="section market" id="market">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-num">01 / Étude de marché</div>
+      <h2 class="section-title">Un marché <span class="red">massif.</span><br>Une fenêtre <span class="lime">unique.</span></h2>
+      <p class="section-lead">La santé du sport est un marché fragmenté, sous‑digitalisé et sous‑adressé sur le segment semi‑professionnel. PlayMed le structure — et capte un pool de praticiens unique grâce à un partenariat inédit avec les écoles de kiné et ostéo en Espagne.</p>
+    </div>
+
+    <div class="kpi-row reveal">
+      <div class="kpi lime">
+        <div class="kpi-label">— Licenciés en France</div>
+        <div class="kpi-value">16<span class="unit">millions</span></div>
+        <div class="kpi-desc">Le marché de la pratique sportive structurée, en croissance constante depuis 10 ans.</div>
+      </div>
+      <div class="kpi red">
+        <div class="kpi-label">— Clubs amateurs & semi‑pros</div>
+        <div class="kpi-value">360k<span class="unit">+</span></div>
+        <div class="kpi-desc">Le cœur de cible : sous‑équipés en suivi médical mais structurés et solvables.</div>
+      </div>
+      <div class="kpi mauve">
+        <div class="kpi-label">— Pros de santé du sport</div>
+        <div class="kpi-value">+200k</div>
+        <div class="kpi-desc">Kinés, ostéos, médecins du sport, préparateurs physiques — un pool en sortie d'école.</div>
+      </div>
+      <div class="kpi lime">
+        <div class="kpi-label">— Coût caché des blessures</div>
+        <div class="kpi-value">10–30<span class="unit">% / club</span></div>
+        <div class="kpi-desc">Budget masse salariale perdu chaque saison à cause de blessures mal gérées.</div>
+      </div>
+    </div>
+
+    <div class="market-grid reveal">
+      <div class="market-block">
+        <h4>Le <span class="accent">problème</span></h4>
+        <p>Les clubs semi‑pros n'ont ni les moyens d'un staff médical permanent, ni le temps de chercher des praticiens fiables. Le suivi est fragmenté, les blessures mal traitées, les carrières écourtées.</p>
+        <ul>
+          <li>Pas de centralisation du dossier médical joueur</li>
+          <li>Aucune visibilité sur l'aptitude réelle d'une équipe</li>
+          <li>Recherche d'un kiné = bouche‑à‑oreille et urgence</li>
+          <li>Praticiens isolés et sans patientèle stable en début de carrière</li>
+        </ul>
+      </div>
+      <div class="market-block">
+        <h4>Notre <span class="accent">positionnement</span></h4>
+        <p>PlayMed est la première plateforme spécialisée santé × sport pour les clubs semi‑professionnels. Pas un agrégateur de praticiens. Pas une appli grand public. Un outil opérationnel pensé pour les vestiaires et les cabinets.</p>
+        <ul>
+          <li>Matching qualifié club ↔ praticien</li>
+          <li>Suivi médical centralisé et conforme RGPD/santé</li>
+          <li>Abonnement clé en main pour le club</li>
+          <li>Tremplin de carrière pour le jeune praticien</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ─── SPAIN PARTNERSHIP — Highlight ─── -->
+    <div class="spain-partnership reveal">
+      <div class="spain-tag">Avantage stratégique · Partenariat exclusif</div>
+      <h3 class="spain-title">L'axe <span class="lime">Espagne.</span> Le pool de praticiens dont personne ne parle.</h3>
+      <p class="spain-intro">
+        Chaque année, des milliers d'étudiants français partent étudier la <strong style="color:var(--lime)">kinésithérapie et l'ostéopathie en Espagne</strong> — bloqués par le numerus clausus français mais déterminés à exercer en France. À la sortie, deux problèmes : trouver un stage de fin d'études, et naviguer la passerelle française pour exercer.
+        PlayMed résout les deux. Et en échange, on capte une génération entière de praticiens motivés, jeunes, et formés.
+      </p>
+
+      <div class="spain-flow">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-title">Accords écoles</div>
+          <div class="step-desc">Conventions signées avec les écoles de kiné/ostéo en Espagne (Madrid, Valence, Barcelone, Murcie).</div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-title">Stage garanti</div>
+          <div class="step-desc">70%+ des étudiants français en dernière année placés en stage dans un de nos clubs partenaires.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-title">Contrat pro</div>
+          <div class="step-desc">L'année d'après, possibilité d'ouvrir un contrat professionnel dans le même club — le temps de la passerelle.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-title">Passerelle France</div>
+          <div class="step-desc">Le praticien valide ses équivalences en exerçant, sécurise sa patientèle, et reste sur PlayMed.</div>
+        </div>
+      </div>
+
+      <div class="spain-stats">
+        <div class="spain-stat">
+          <div class="spain-stat-value"><span class="lime">~9 000</span></div>
+          <div class="spain-stat-label">Étudiants FR en kiné Espagne</div>
+        </div>
+        <div class="spain-stat">
+          <div class="spain-stat-value"><span class="lime">1 000h+</span></div>
+          <div class="spain-stat-label">Stage obligatoire dernière année</div>
+        </div>
+        <div class="spain-stat">
+          <div class="spain-stat-value"><span class="lime">70%</span></div>
+          <div class="spain-stat-label">Taux de placement garanti</div>
+        </div>
+        <div class="spain-stat">
+          <div class="spain-stat-value"><span class="lime">3 ans</span></div>
+          <div class="spain-stat-label">Cycle école → stage → contrat</div>
+        </div>
+        <div class="spain-stat">
+          <div class="spain-stat-value"><span class="lime">−40%</span></div>
+          <div class="spain-stat-label">Coût d'acquisition praticien</div>
+        </div>
+      </div>
+
+      <div class="spain-value">
+        <div class="value-card">
+          <div class="who">→ Pour l'école</div>
+          <div class="what">Taux de placement record. Argument d'attractivité décisif pour recruter de nouveaux étudiants français — qui paient des frais de scolarité élevés.</div>
+        </div>
+        <div class="value-card">
+          <div class="who">→ Pour l'étudiant</div>
+          <div class="what">Stage garanti, première patientèle dès la sortie d'école, accompagnement sur la passerelle. Zéro stress, un vrai tremplin.</div>
+        </div>
+        <div class="value-card">
+          <div class="who">→ Pour le club</div>
+          <div class="what">Flux constant de praticiens jeunes, formés, motivés, à coût maîtrisé. Plus jamais d'urgence en septembre.</div>
+        </div>
+        <div class="value-card">
+          <div class="who">→ Pour PlayMed</div>
+          <div class="what">Pool de praticiens fidélisés, coût d'acquisition divisé, lock‑in côté offre, et un argument marketing massif vis‑à‑vis des investisseurs.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Business model / projections -->
+    <div class="market-grid reveal" style="margin-top:4rem;">
+      <div class="market-block">
+        <h4>Business <span class="accent">model</span></h4>
+        <p>Abonnement SaaS B2B pour les clubs, commission/abonnement praticien sur les missions, partenariats institutionnels écoles. Modèle hybride pensé pour la récurrence et la marge.</p>
+        <ul>
+          <li>Club : abonnement annuel ou mensuel (3 tiers)</li>
+          <li>Praticien : freemium + premium</li>
+          <li>Écoles : convention partenariale annuelle</li>
+          <li>Marges nettes &gt; 60% sur le SaaS</li>
+        </ul>
+      </div>
+      <div class="market-block">
+        <h4>Go‑to‑market <span class="accent">phase 1</span></h4>
+        <p>Pilote sur 3 régions (Nouvelle‑Aquitaine, Île‑de‑France, Catalogne). Acquisition clubs via fédérations, partenariats sportifs et bouche‑à‑oreille terrain ciblé.</p>
+        <ul>
+          <li>Q1‑Q2 : 30 clubs pilotes</li>
+          <li>Q3 : ouverture de la marketplace praticiens</li>
+          <li>Q4 : 1ère convention écoles Espagne</li>
+          <li>Y2 : extension nationale, levée seed</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Segmentation cible -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:4rem 0 1.5rem;letter-spacing:0.005em;">→ Segmentation cible · 3 cercles d'acquisition</h4>
+    <div class="features-grid reveal">
+      <div class="feature-cell">
+        <div class="feat-icon">A</div>
+        <h5>Coeur de cible · Semi‑pros</h5>
+        <p>Football N2/N3, rugby Fédérale 1‑2‑3, basket NM1/NM2/NM3, handball N1/N2, volley Élite/N1. Clubs ambitieux, structurés, sans staff médical permanent. ~4 500 clubs en France.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feat-icon">B</div>
+        <h5>Amateurs structurés</h5>
+        <p>Clubs régionaux et départementaux avec section jeunes performante, budget de fonctionnement &gt; 50k€. Demande forte sur le suivi des U15‑U19. Marché de masse, ~35 000 clubs.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feat-icon">C</div>
+        <h5>Centres de formation</h5>
+        <p>Sections sport‑études, pôles espoirs, académies privées. Cible premium, contrats institutionnels longs (3‑5 ans), forte exposition médiatique. ~300 structures.</p>
+      </div>
+    </div>
+
+    <!-- Concurrentiel -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:4rem 0 1.5rem;letter-spacing:0.005em;">→ Analyse concurrentielle · Pourquoi on gagne</h4>
+    <div class="market-grid reveal">
+      <div class="market-block">
+        <h4>Le <span class="accent">paysage</span></h4>
+        <p>Trois familles d'acteurs gravitent autour du sujet — aucun ne le résout vraiment :</p>
+        <ul>
+          <li>Annuaires praticiens généralistes (Doctolib, Maiia) : pas spécialisés sport, pas pensés club</li>
+          <li>Logiciels staff médical pros (Kitman Labs, Smartabase) : prix élite (50‑200k€/an), inaccessibles aux semi‑pros</li>
+          <li>Solutions fédérales (apps internes) : fragmentées, mal designées, non‑interopérables</li>
+        </ul>
+      </div>
+      <div class="market-block">
+        <h4>Notre <span class="accent">edge</span></h4>
+        <p>Un positionnement vide structurel : le seul acteur pensé pour le segment semi‑pro français, avec une offre adaptée et un canal d'acquisition praticien défendable.</p>
+        <ul>
+          <li>Pricing 10x plus accessible que les solutions pro</li>
+          <li>Pool de praticiens captif via les accords écoles Espagne</li>
+          <li>UX terrain pensée par et pour des athlètes</li>
+          <li>Marque, ton, design : aucune fédération ne joue dans cette cour</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Projections financières -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:4rem 0 1.5rem;letter-spacing:0.005em;">→ Projections financières · 3 ans</h4>
+    <div class="kpi-row reveal">
+      <div class="kpi lime">
+        <div class="kpi-label">— Year 1 · ARR</div>
+        <div class="kpi-value">180k<span class="unit">€</span></div>
+        <div class="kpi-desc">60 clubs payants moyens · 80% Performance, 20% Essentiel. Pilote validé.</div>
+      </div>
+      <div class="kpi mauve">
+        <div class="kpi-label">— Year 2 · ARR</div>
+        <div class="kpi-value">540k<span class="unit">€</span></div>
+        <div class="kpi-desc">160 clubs, ouverture Élite, premiers contrats fédéraux. Levée seed.</div>
+      </div>
+      <div class="kpi red">
+        <div class="kpi-label">— Year 3 · ARR</div>
+        <div class="kpi-value">1,08<span class="unit">M €</span></div>
+        <div class="kpi-desc">300 clubs, scale Espagne‑France, équipe de 12. Break‑even opérationnel.</div>
+      </div>
+      <div class="kpi lime">
+        <div class="kpi-label">— ROI club moyen</div>
+        <div class="kpi-value">&lt; 1<span class="unit">mois</span></div>
+        <div class="kpi-desc">Une blessure évitée par saison amortit l'abonnement annuel.</div>
+      </div>
+    </div>
+
+    <!-- Risques & mitigations -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:4rem 0 1.5rem;letter-spacing:0.005em;">→ Risques identifiés · Mitigations</h4>
+    <div class="market-grid reveal">
+      <div class="market-block">
+        <h4>Risques <span class="accent">marché</span></h4>
+        <ul>
+          <li>Cycle de vente long côté clubs (3‑6 mois) → pilote gratuit 90 jours pour casser la friction</li>
+          <li>Saisonnalité forte (signatures été) → enrichir l'offre praticien hors saison</li>
+          <li>Concurrence d'un gros acteur santé qui descendrait sur le segment → barrière à l'entrée via les écoles Espagne</li>
+        </ul>
+      </div>
+      <div class="market-block">
+        <h4>Risques <span class="accent">opérationnels</span></h4>
+        <ul>
+          <li>Conformité données santé (HDS, RGPD) → hébergeur agréé dès la V1, audit annuel</li>
+          <li>Qualité du pool praticiens → process de vérification diplômes, scoring club, modération active</li>
+          <li>Litiges médicaux → assurance RC pro sectorielle dédiée incluse dans l'abonnement Élite</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 02 — STORY / IMPACT ═══════════ -->
+<section class="section story" id="story">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-num">02 / Brand · Histoire & impact</div>
+      <h2 class="section-title">Pas une <span class="mauve">startup.</span><br>Une <span class="red">conviction.</span></h2>
+      <p class="section-lead">PlayMed n'est pas né d'un brainstorm devant un slide. PlayMed est né d'un terrain, d'une douleur, et d'une rage de réparer ce qui ne tient pas debout dans le sport amateur.</p>
+    </div>
+
+    <div class="story-layout">
+      <div class="story-text reveal">
+        <h3>L'<span class="red">origine.</span></h3>
+        <p>
+          Athlète depuis l'enfance, j'ai joué dans des clubs amateurs et semi‑professionnels pendant plus de 10 ans. J'ai vu des coéquipières partir parce qu'une blessure mal soignée s'est chronicisée. J'ai vu des clubs gérer des entorses par texto, des commotions ignorées, des récupérations sans plan.
+        </p>
+        <p>
+          De l'autre côté, j'ai vu des amis sortis d'école de kiné <strong>tourner en rond</strong> — sans patientèle, sans club, sans réseau — pendant des mois avant de trouver leur premier "vrai" cabinet. Le marché était cassé des deux côtés.
+        </p>
+
+        <div class="story-quote">
+          "On ne <span class="accent">soigne</span> pas un club avec un groupe WhatsApp et un kiné qui passe le mardi soir."
+        </div>
+
+        <h3 style="margin-top:2.5rem;">La <span class="mauve">décision.</span></h3>
+        <p>
+          Pendant mon Master 2 en Marketing Digital, j'ai compris que le problème n'était pas médical — il était <strong>logistique, relationnel et numérique</strong>. Une plateforme bien pensée pouvait connecter ces deux mondes qui se cherchent. PlayMed est né de cette intersection.
+        </p>
+        <p>
+          Construire PlayMed, c'est construire l'outil que <span class="mauve-text">j'aurais voulu avoir à 17 ans</span>, quand mes blessures n'étaient suivies par personne. C'est aussi le tremplin que mes amis kinés méritaient à leur sortie d'école.
+        </p>
+
+        <h3 style="margin-top:2.5rem;">L'<span class="red">ambition.</span></h3>
+        <p>
+          Devenir <strong>l'infrastructure santé invisible</strong> du sport semi‑pro français — puis européen. Pas une vitrine, pas un annuaire. L'outil qui tourne en arrière‑plan de chaque club, chaque saison, sans qu'on ait à y penser.
+        </p>
+        <p>
+          Et faire que, dans 5 ans, personne ne se demande plus comment on gérait avant. Comme on ne se demande plus comment on cherchait un Uber avant Uber.
+        </p>
+      </div>
+
+      <aside class="impact-panel reveal">
+        <div class="impact-tag">Entreprise à impact</div>
+        <h4 class="impact-title">Un projet à mission.<br>Pas un slogan.</h4>
+        <ul class="impact-list">
+          <li>
+            <div class="label">→ Impact santé</div>
+            <div class="desc">Réduire les blessures évitables et leurs séquelles chez les athlètes amateurs et semi‑pros, en démocratisant l'accès au suivi médical de qualité.</div>
+          </li>
+          <li>
+            <div class="label">→ Impact emploi</div>
+            <div class="desc">Créer un tremplin pour les jeunes praticiens, notamment les Français formés à l'étranger, souvent isolés au retour en France.</div>
+          </li>
+          <li>
+            <div class="label">→ Impact territoire</div>
+            <div class="desc">Soutenir les clubs ruraux et semi‑urbains qui n'ont jamais eu accès à un staff médical structuré.</div>
+          </li>
+          <li>
+            <div class="label">→ Impact genre</div>
+            <div class="desc">Intégrer dès le départ un suivi spécifique pour les équipes féminines (cycles, blessures spécifiques, prévention).</div>
+          </li>
+          <li>
+            <div class="label">→ Gouvernance</div>
+            <div class="desc">Statut d'entreprise à mission visé en année 2. Comité d'impact intégrant praticiens, clubs et joueurs.</div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="values-row reveal">
+      <div class="value-block">
+        <div class="value-num">01.</div>
+        <div class="value-name lime">Terrain</div>
+        <div class="value-desc">Pas de produit pondu depuis un open‑space. Chaque feature testée en club. Toujours.</div>
+      </div>
+      <div class="value-block">
+        <div class="value-num">02.</div>
+        <div class="value-name mauve">Care</div>
+        <div class="value-desc">La santé n'est pas un argument marketing. C'est notre première métrique.</div>
+      </div>
+      <div class="value-block">
+        <div class="value-num">03.</div>
+        <div class="value-name red">Performance</div>
+        <div class="value-desc">Pour les clubs, pour les athlètes, pour les praticiens. Pas de demi‑mesure.</div>
+      </div>
+      <div class="value-block">
+        <div class="value-num">04.</div>
+        <div class="value-name lime">Sobriété</div>
+        <div class="value-desc">On construit ce qui sert. On documente ce qui marche. On coupe ce qui distrait.</div>
+      </div>
+    </div>
+
+    <!-- Mission · Vision · Raison d'être -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:5rem 0 1.5rem;letter-spacing:0.005em;">→ Mission · Vision · Raison d'être</h4>
+    <div class="features-grid reveal">
+      <div class="feature-cell">
+        <div class="feat-icon">M</div>
+        <h5>Mission</h5>
+        <p>Démocratiser l'accès au suivi médical de qualité pour tous les sportifs, du club amateur au centre de formation. Faire que la santé ne soit plus un privilège réservé aux pros.</p>
+      </div>
+      <div class="feature-cell mauve">
+        <div class="feat-icon">V</div>
+        <h5>Vision</h5>
+        <p>D'ici 2030, devenir l'infrastructure santé invisible du sport semi‑pro européen. Présent dans tous les clubs structurés qui veulent protéger leurs athlètes et leur staff.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feat-icon">R</div>
+        <h5>Raison d'être</h5>
+        <p>Réparer le lien cassé entre les sportifs qui ont besoin d'être soignés et les praticiens qui ont besoin d'exercer. Construire l'outil que personne n'a fait correctement.</p>
+      </div>
+    </div>
+
+    <!-- KPIs impact concrets -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:5rem 0 1.5rem;letter-spacing:0.005em;">→ Nos engagements · KPIs mesurés</h4>
+    <div class="kpi-row reveal">
+      <div class="kpi lime">
+        <div class="kpi-label">— Engagement praticien</div>
+        <div class="kpi-value">70<span class="unit">%</span></div>
+        <div class="kpi-desc">D'étudiants français en kiné/ostéo Espagne placés dans un club partenaire à la sortie d'école.</div>
+      </div>
+      <div class="kpi mauve">
+        <div class="kpi-label">— Engagement parité</div>
+        <div class="kpi-value">50<span class="unit">%</span></div>
+        <div class="kpi-desc">Minimum 50% de clubs féminins / mixtes parmi les clubs PlayMed d'ici Y3.</div>
+      </div>
+      <div class="kpi red">
+        <div class="kpi-label">— Engagement territoire</div>
+        <div class="kpi-value">40<span class="unit">%</span></div>
+        <div class="kpi-desc">Minimum 40% de clubs partenaires en zones rurales ou périurbaines (hors top 10 métropoles).</div>
+      </div>
+      <div class="kpi lime">
+        <div class="kpi-label">— Engagement réinvestissement</div>
+        <div class="kpi-value">5<span class="unit">% CA</span></div>
+        <div class="kpi-desc">5% du CA annuel réinvesti dans un fonds de prévention des blessures pour clubs amateurs.</div>
+      </div>
+    </div>
+
+    <!-- Manifeste -->
+    <div class="spain-partnership reveal" style="margin-top:5rem;border-color:var(--mauve);">
+      <div class="spain-tag" style="color:var(--mauve);border-color:var(--mauve);">Manifeste · 5 lignes qui tiennent</div>
+      <h3 class="spain-title">On ne joue pas avec la santé.<br>On ne joue pas avec les <span class="lime">carrières.</span></h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:2rem;">
+        <div class="value-card" style="background:rgba(220,187,255,0.05);border-color:rgba(220,187,255,0.2);">
+          <div class="who" style="color:var(--mauve);">→ Ce qu'on refuse</div>
+          <div class="what">De vendre les données santé des athlètes. De prendre des commissions cachées. De faire pression sur les praticiens pour qu'ils acceptent plus de patients que de raison.</div>
+        </div>
+        <div class="value-card" style="background:rgba(220,187,255,0.05);border-color:rgba(220,187,255,0.2);">
+          <div class="who" style="color:var(--mauve);">→ Ce qu'on protège</div>
+          <div class="what">L'indépendance médicale du praticien. La confidentialité du dossier joueur. Le droit du club à arrêter quand il veut, sans pénalité cachée.</div>
+        </div>
+        <div class="value-card" style="background:rgba(220,187,255,0.05);border-color:rgba(220,187,255,0.2);">
+          <div class="who" style="color:var(--mauve);">→ Ce qu'on construit</div>
+          <div class="what">Un standard de suivi médical accessible à tous les niveaux. Une génération de praticiens jeunes, formés, équipés. Une culture sport où soigner n'est pas un luxe.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 03 — COMMERCIAL ═══════════ -->
+<section class="section commercial" id="commercial">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-num">03 / Sales · Argumentaire commercial</div>
+      <h2 class="section-title">Deux <span class="lime">cibles.</span><br>Deux <span class="red">pitchs.</span></h2>
+      <p class="section-lead">D'un côté, les clubs qui cherchent une solution clé en main, de la performance, et un vrai cadre pour leurs joueurs et joueuses. De l'autre, les jeunes praticiens qui veulent une patientèle, un club, et un démarrage de carrière sans galère.</p>
+    </div>
+
+    <div class="commercial-tabs reveal">
+      <button class="tab-btn active" data-tab="clubs">→ Côté clubs</button>
+      <button class="tab-btn mauve" data-tab="medical">→ Côté praticiens</button>
+    </div>
+
+    <!-- TAB CLUBS -->
+    <div class="tab-panel active" id="tab-clubs">
+      <div class="pitch-layout reveal">
+        <div class="pitch-block feat">
+          <div class="pitch-label">→ La promesse club</div>
+          <h3 class="pitch-h">Un staff médical professionnel.<br>Sans embaucher personne.</h3>
+          <p>PlayMed transforme votre club en organisation pro sans alourdir votre masse salariale. Un abonnement. Un cadre. Une infrastructure médicale qui tourne, saison après saison, joueur après joueur. Plus de blessures gérées dans la panique — un vrai cadre, des protocoles, et des praticiens qui connaissent vos athlètes.</p>
+        </div>
+        <div class="pitch-block">
+          <div class="pitch-label">→ Ce qui change pour vous</div>
+          <h3 class="pitch-h" style="font-size:1.4rem;">Aujourd'hui sans / Demain avec.</h3>
+          <p>SANS : entraîneur qui appelle 5 kinés un dimanche soir, joueuse out 3 semaines au lieu de 5 jours, dossiers médicaux dispersés.</p>
+          <p style="color:var(--lime);"><strong>AVEC :</strong> aptitude équipe en temps réel, kiné référent connecté, dossier joueur centralisé, protocole blessure auto‑déclenché.</p>
+        </div>
+      </div>
+
+      <h4 style="font-family:'Anton',sans-serif;font-size:1.5rem;text-transform:uppercase;margin:2rem 0 1.25rem;letter-spacing:0.01em;">→ Les 6 facteurs clés de succès</h4>
+      <div class="features-grid reveal">
+        <div class="feature-cell">
+          <div class="feat-icon">1</div>
+          <h5>Clé en main</h5>
+          <p>Onboarding en 7 jours. Praticien référent dédié dès la signature. Aucune intégration technique.</p>
+        </div>
+        <div class="feature-cell">
+          <div class="feat-icon">2</div>
+          <h5>Conformité</h5>
+          <p>RGPD santé respecté de bout en bout. Données chiffrées. Audit annuel. Aucun risque juridique.</p>
+        </div>
+        <div class="feature-cell">
+          <div class="feat-icon">3</div>
+          <h5>Performance terrain</h5>
+          <p>Suivi de forme par joueur, alertes risque, dashboard coach. La perf se pilote, elle ne s'attend pas.</p>
+        </div>
+        <div class="feature-cell">
+          <div class="feat-icon">4</div>
+          <h5>Cadre pour les athlètes</h5>
+          <p>Un joueur protégé est un joueur loyal. Le suivi médical devient un argument de recrutement.</p>
+        </div>
+        <div class="feature-cell">
+          <div class="feat-icon">5</div>
+          <h5>ROI rapide</h5>
+          <p>Une blessure évitée par saison amortit l'abonnement. Et il y en a plus d'une.</p>
+        </div>
+        <div class="feature-cell">
+          <div class="feat-icon">6</div>
+          <h5>Évolution garantie</h5>
+          <p>Mises à jour mensuelles, nouvelles features sans surcoût, communauté de clubs partenaires.</p>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <h4 style="font-family:'Anton',sans-serif;font-size:1.5rem;text-transform:uppercase;margin:3rem 0 0;letter-spacing:0.01em;">→ Abonnement annuel</h4>
+      <div class="pricing-grid reveal">
+        <div class="plan">
+          <div class="plan-name">Essentiel</div>
+          <div class="plan-desc">Pour les clubs amateurs structurés.</div>
+          <div class="plan-price">79€<span class="small">/ mois</span></div>
+          <ul>
+            <li>Dossier médical joueur centralisé</li>
+            <li>Marketplace praticiens locaux</li>
+            <li>Agenda partagé staff</li>
+            <li>Jusqu'à 1 équipe (30 joueurs)</li>
+          </ul>
+        </div>
+        <div class="plan featured">
+          <div class="plan-name">Performance</div>
+          <div class="plan-desc">Pour les semi‑pros et clubs ambitieux.</div>
+          <div class="plan-price">249€<span class="small">/ mois</span></div>
+          <ul>
+            <li>Tout l'Essentiel</li>
+            <li>Praticien référent dédié</li>
+            <li>Suivi forme et aptitude équipe</li>
+            <li>Roadmap blessure auto‑générée</li>
+            <li>Jusqu'à 4 équipes (~120 joueurs)</li>
+            <li>Module équipe féminine inclus</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <div class="plan-name">Élite</div>
+          <div class="plan-desc">Pour les structures pro et fédérations.</div>
+          <div class="plan-price">Sur devis</div>
+          <ul>
+            <li>Tout Performance</li>
+            <li>Staff médical multi‑praticiens</li>
+            <li>Intégration outils internes</li>
+            <li>Reporting & dashboard club</li>
+            <li>Joueurs illimités</li>
+            <li>Account manager dédié</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Calcul ROI -->
+      <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:4rem 0 1.5rem;letter-spacing:0.005em;">→ Le ROI · Un calcul honnête</h4>
+      <div class="spain-partnership reveal" style="border-color:var(--lime);">
+        <div class="spain-tag">Étude de cas · Club semi‑pro de football (N3)</div>
+        <h3 class="spain-title">Une blessure évitée par saison. <span class="lime">Et l'abonnement est rentabilisé.</span></h3>
+        <div class="spain-stats">
+          <div class="spain-stat">
+            <div class="spain-stat-value"><span class="lime">2 988€</span></div>
+            <div class="spain-stat-label">Abonnement Performance / an</div>
+          </div>
+          <div class="spain-stat">
+            <div class="spain-stat-value"><span class="lime">14 j</span></div>
+            <div class="spain-stat-label">Durée moyenne d'arrêt évitée</div>
+          </div>
+          <div class="spain-stat">
+            <div class="spain-stat-value"><span class="lime">1 200€</span></div>
+            <div class="spain-stat-label">Coût hebdo joueur indisponible</div>
+          </div>
+          <div class="spain-stat">
+            <div class="spain-stat-value"><span class="lime">2 400€</span></div>
+            <div class="spain-stat-label">Économie par blessure évitée</div>
+          </div>
+          <div class="spain-stat">
+            <div class="spain-stat-value"><span class="lime">3,2 ×</span></div>
+            <div class="spain-stat-label">ROI moyen sur la saison</div>
+          </div>
+        </div>
+        <p style="font-size:0.95rem;color:rgba(245,241,232,0.75);max-width:780px;line-height:1.65;margin-top:1.5rem;">Calcul basé sur un club moyen de N3 football : 25 joueurs sous contrat fédéral, 4‑6 blessures longue durée par saison, prime mensuelle moyenne ~480€. PlayMed permet de détecter en amont les surcharges (sommeil, charge, douleur déclarée) et de raccourcir significativement les temps d'arrêt par un suivi protocolisé.</p>
+      </div>
+
+      <!-- Objections -->
+      <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:4rem 0 1.5rem;letter-spacing:0.005em;">→ Objections fréquentes · Nos réponses</h4>
+      <div class="features-grid reveal">
+        <div class="feature-cell">
+          <div class="feat-icon">!</div>
+          <h5>"On a déjà un kiné le mardi."</h5>
+          <p>Un kiné qui passe 2h/semaine ne peut pas suivre 60 joueurs. PlayMed garde votre kiné, lui donne un outil pro, et lui adjoint un référent dédié sur les autres jours.</p>
+        </div>
+        <div class="feature-cell">
+          <div class="feat-icon">!</div>
+          <h5>"C'est trop cher pour nous."</h5>
+          <p>249€/mois, c'est moins qu'une saison de bus pour les déplacements. Et c'est l'équivalent d'une seule blessure mal gérée. Le pilote 90j est gratuit pour vérifier.</p>
+        </div>
+        <div class="feature-cell">
+          <div class="feat-icon">!</div>
+          <h5>"Les joueurs n'utiliseront pas."</h5>
+          <p>L'app est conçue avec des athlètes. Adoption moyenne en pilote : 87% à 30 jours, 78% à 90 jours. Quand l'outil est bien fait, ça suit.</p>
+        </div>
+        <div class="feature-cell">
+          <div class="feat-icon">!</div>
+          <h5>"On n'est pas équipés en tech."</h5>
+          <p>Aucune installation, aucun matériel. Une app mobile, un compte web pour le coach et le médecin. Onboarding en 90 min avec un référent PlayMed.</p>
+        </div>
+      </div>
+
+      <!-- Process commercial -->
+      <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:4rem 0 1.5rem;letter-spacing:0.005em;">→ Le process · De la prise de contact à la mise en route</h4>
+      <div class="spain-flow reveal">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-title">Découverte · 30 min</div>
+          <div class="step-desc">Appel avec le président ou le directeur sportif. Audit rapide des besoins, du contexte médical actuel et des objectifs sportifs.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-title">Démo · 45 min</div>
+          <div class="step-desc">Démo personnalisée selon le sport et le niveau du club. Présentation du praticien référent proposé. Réponse aux objections.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-title">Pilote · 90 j gratuit</div>
+          <div class="step-desc">Mise en route sur une équipe pilote, sans engagement. Suivi hebdo par votre référent PlayMed. Reporting fin de pilote.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-title">Bascule · Saison complète</div>
+          <div class="step-desc">Signature annuelle, extension aux autres équipes, formation staff, intégration des données existantes.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB MEDICAL -->
+    <div class="tab-panel" id="tab-medical">
+      <div class="pitch-layout reveal">
+        <div class="pitch-block feat mauve">
+          <div class="pitch-label">→ La promesse praticien</div>
+          <h3 class="pitch-h">Une patientèle.<br>Un club. Un démarrage propre.</h3>
+          <p>Sortir d'école sans patients, c'est six mois de paperasse, de location de cabinet vide et d'angoisse. PlayMed te connecte directement à un club qui te confie ses athlètes. Tu construis ta patientèle dès le premier mois. Tu travailles dans un cadre clair. Tu progresses dans un milieu professionnel et passionné.</p>
+        </div>
+        <div class="pitch-block">
+          <div class="pitch-label">→ Ce que tu y gagnes</div>
+          <h3 class="pitch-h" style="font-size:1.4rem;">Plus qu'un job. Une trajectoire.</h3>
+          <p>Une <strong style="color:var(--mauve)">patientèle qualifiée</strong> dès le départ. Un <strong style="color:var(--mauve)">club partenaire</strong> stable. Un <strong style="color:var(--mauve)">réseau pro</strong> qui s'élargit chaque saison.</p>
+          <p>Et, si tu sors d'une école espagnole : un <strong style="color:var(--mauve)">accompagnement passerelle</strong> dédié pour valider tes équivalences en exerçant.</p>
+        </div>
+      </div>
+
+      <h4 style="font-family:'Anton',sans-serif;font-size:1.5rem;text-transform:uppercase;margin:2rem 0 1.25rem;letter-spacing:0.01em;">→ Pourquoi t'inscrire en sortant d'école</h4>
+      <div class="features-grid reveal">
+        <div class="feature-cell mauve">
+          <div class="feat-icon">1</div>
+          <h5>Patientèle immédiate</h5>
+          <p>Un club = 30 à 120 athlètes suivis sur l'année. Première patientèle solide dès le mois 1.</p>
+        </div>
+        <div class="feature-cell mauve">
+          <div class="feat-icon">2</div>
+          <h5>Un vrai club</h5>
+          <p>Un environnement pro, un staff, des matchs, des objectifs. Pas un cabinet isolé en sous‑sol.</p>
+        </div>
+        <div class="feature-cell mauve">
+          <div class="feat-icon">3</div>
+          <h5>Spécialisation sport</h5>
+          <p>Tu construis ton expertise médecine du sport dès le départ. Différenciation forte sur le marché.</p>
+        </div>
+        <div class="feature-cell mauve">
+          <div class="feat-icon">4</div>
+          <h5>Réseau pro</h5>
+          <p>Médecins, prépas physiques, autres kinés, coachs. Le carnet d'adresses se construit tout seul.</p>
+        </div>
+        <div class="feature-cell mauve">
+          <div class="feat-icon">5</div>
+          <h5>Outils & process</h5>
+          <p>Tu travailles avec une plateforme moderne, pas un cahier. RGPD, agenda, dossier, tout est cadré.</p>
+        </div>
+        <div class="feature-cell mauve">
+          <div class="feat-icon">6</div>
+          <h5>Tremplin passerelle</h5>
+          <p>Diplômé en Espagne ? On t'accompagne sur la passerelle française pendant ton premier contrat.</p>
+        </div>
+      </div>
+
+      <!-- Parcours type praticien -->
+      <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:4rem 0 1.5rem;letter-spacing:0.005em;">→ Le parcours type · D'étudiant à praticien installé</h4>
+      <div class="spain-flow reveal">
+        <div class="step" style="border-color:rgba(220,187,255,0.3);">
+          <div class="step-num" style="color:var(--mauve);">01</div>
+          <div class="step-title">Année M1</div>
+          <div class="step-desc">Inscription PlayMed dès la 4ème année d'école. Création du profil, vérification du diplôme en cours.</div>
+        </div>
+        <div class="step" style="border-color:rgba(220,187,255,0.3);">
+          <div class="step-num" style="color:var(--mauve);">02</div>
+          <div class="step-title">Stage M2</div>
+          <div class="step-desc">Matching avec un club partenaire pour le stage de fin d'études. Encadrement par un praticien référent senior.</div>
+        </div>
+        <div class="step" style="border-color:rgba(220,187,255,0.3);">
+          <div class="step-num" style="color:var(--mauve);">03</div>
+          <div class="step-title">Année 1 pro</div>
+          <div class="step-desc">Premier contrat dans le club, accompagnement passerelle pour les diplômés Espagne, formation médecine du sport.</div>
+        </div>
+        <div class="step" style="border-color:rgba(220,187,255,0.3);">
+          <div class="step-num" style="color:var(--mauve);">04</div>
+          <div class="step-title">Installation</div>
+          <div class="step-desc">Cabinet propre, club gardé en patientèle stable, accès au réseau PlayMed pour de nouvelles missions.</div>
+        </div>
+      </div>
+
+      <!-- Pricing praticien -->
+      <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:4rem 0 1.5rem;letter-spacing:0.005em;">→ Côté praticien · Freemium + premium</h4>
+      <div class="pricing-grid reveal">
+        <div class="plan">
+          <div class="plan-name">Profil libre</div>
+          <div class="plan-desc">Pour les jeunes diplômés et les explorateurs.</div>
+          <div class="plan-price">0€<span class="small">/ mois</span></div>
+          <ul>
+            <li>Profil public visible des clubs</li>
+            <li>Candidature à 3 missions / mois</li>
+            <li>Agenda et dossier patient basique</li>
+            <li>Accès à la communauté PlayMed</li>
+          </ul>
+        </div>
+        <div class="plan featured">
+          <div class="plan-name">Praticien Pro</div>
+          <div class="plan-desc">Pour ceux qui visent un club annuel.</div>
+          <div class="plan-price">29€<span class="small">/ mois</span></div>
+          <ul>
+            <li>Candidatures illimitées</li>
+            <li>Mise en avant dans les recherches club</li>
+            <li>Outils RGPD pros & facturation</li>
+            <li>Suivi multi‑club & multi‑patientèle</li>
+            <li>Formations médecine du sport incluses</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <div class="plan-name">Passerelle</div>
+          <div class="plan-desc">Pour les diplômés Espagne en cours de passerelle.</div>
+          <div class="plan-price">9€<span class="small">/ mois</span></div>
+          <ul>
+            <li>Tout Praticien Pro</li>
+            <li>Accompagnement passerelle dédié</li>
+            <li>Mentor senior assigné</li>
+            <li>Ressources juridiques & administratives</li>
+            <li>Tarif maintenu jusqu'à validation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 04 — APP MOCKUPS ═══════════ -->
+<section class="section app" id="app">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-num">04 / Produit · L'application</div>
+      <h2 class="section-title">Le terrain.<br>Dans la <span class="lime">poche.</span></h2>
+      <p class="section-lead">Deux applications, un seul écosystème. Une version pour le joueur ou la joueuse, focus performance et auto‑suivi. Une version pour le staff médical, focus pilotage et décision clinique.</p>
+    </div>
+
+    <!-- Athlete version -->
+    <div class="mockup-layout">
+      <div class="mockup-text reveal">
+        <div class="badge">→ V1 / Joueur · Joueuse</div>
+        <h3>Ton corps.<br>Tes <span class="lime">données.</span></h3>
+        <p>Centralise tout ce qui concerne ta santé d'athlète. Suivi blessures, niveau de forme, stats de match, dossier médical perso. Tu redeviens propriétaire de tes données. Et tu sais où tu en es, vraiment.</p>
+        <ul class="feat-list">
+          <li><span class="ic">→ SUIVI</span><span class="txt"><strong>Suivi médical blessures.</strong> Roadmap de récupération, paliers, dates de retour estimées.</span></li>
+          <li><span class="ic">→ FORME</span><span class="txt"><strong>Niveau de forme.</strong> Quotidien, hebdo, mensuel. Forme physique, mentale, sommeil, charge d'entraînement.</span></li>
+          <li><span class="ic">→ STATS</span><span class="txt"><strong>Statistiques de performance.</strong> Match, entraînement, tests physiques. Historique sur plusieurs saisons.</span></li>
+          <li><span class="ic">→ DATA</span><span class="txt"><strong>Centralisation des données physiques et médicales.</strong> Plus jamais ce dossier perdu chez le médecin.</span></li>
+        </ul>
+      </div>
+
+      <div class="phone-wrap reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="app-top">
+              <div>
+                <div class="app-greeting">Bonjour</div>
+                <div class="app-name">PLAY<span class="red">MED.</span></div>
+              </div>
+              <div class="app-avatar">L</div>
+            </div>
+            <div class="app-body">
+              <div class="form-card">
+                <div class="form-label">— Forme du jour</div>
+                <div class="form-value">87<span class="small">%</span></div>
+                <div class="form-bars">
+                  <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                  <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+              </div>
+              <div class="stats-row">
+                <div class="stat-mini">
+                  <div class="lbl">— Charge</div>
+                  <div class="val lime">680</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="lbl">— Sommeil</div>
+                  <div class="val mauve">7h12</div>
+                </div>
+              </div>
+              <div class="injury-card">
+                <div class="head">
+                  <div class="tag">— Ischio droit</div>
+                  <div class="pct">65%</div>
+                </div>
+                <div class="name">Retour estimé : J+5</div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Medical version -->
+    <div class="mockup-layout reverse">
+      <div class="mockup-text reveal">
+        <div class="badge mauve">→ V2 / Staff médical</div>
+        <h3>Le pilotage.<br>En <span class="mauve">clair.</span></h3>
+        <p>Une vision opérationnelle pour le médecin, le kiné, l'ostéo, le préparateur. Qui est apte. Qui revient quand. Qui suivre cette semaine. PlayMed transforme le suivi médical en outil de décision — pas en archive Excel.</p>
+        <ul class="feat-list mauve">
+          <li><span class="ic">→ APTE</span><span class="txt"><strong>Aptitude joueur en temps réel.</strong> Vert / orange / rouge sur toute l'équipe avant chaque entraînement et match.</span></li>
+          <li><span class="ic">→ ROAD</span><span class="txt"><strong>Roadmap de récupération.</strong> Protocoles par type de blessure, étapes validées, retour terrain progressif.</span></li>
+          <li><span class="ic">→ FÉMI</span><span class="txt"><strong>Schéma hormonal & équipes féminines.</strong> Suivi de cycle, adaptation de la charge, prévention des blessures spécifiques.</span></li>
+          <li><span class="ic">→ HIST</span><span class="txt"><strong>Historique des blessures.</strong> Toutes les anciennes blessures du joueur, pour anticiper les récidives.</span></li>
+          <li><span class="ic">→ AGENDA</span><span class="txt"><strong>Agenda RDV & dispos.</strong> Réservation directe par les joueurs, dispos visibles, rappels auto.</span></li>
+        </ul>
+      </div>
+
+      <div class="phone-wrap reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="app-top mauve">
+              <div>
+                <div class="app-greeting">Dr Garcia</div>
+                <div class="app-name mauve">STAFF <span class="mauve">MED.</span></div>
+              </div>
+              <div class="app-avatar mauve">G</div>
+            </div>
+            <div class="app-body">
+              <div class="schedule-day">
+                <div class="day-cell"><div class="dow">L</div><div class="num">12</div></div>
+                <div class="day-cell"><div class="dow">M</div><div class="num">13</div></div>
+                <div class="day-cell active"><div class="dow">M</div><div class="num">14</div></div>
+                <div class="day-cell"><div class="dow">J</div><div class="num">15</div></div>
+                <div class="day-cell"><div class="dow">V</div><div class="num">16</div></div>
+                <div class="day-cell off"><div class="dow">S</div><div class="num">17</div></div>
+                <div class="day-cell off"><div class="dow">D</div><div class="num">18</div></div>
+              </div>
+              <div class="appt">
+                <div class="time">09:00 — 09:30</div>
+                <div class="who">L. Martin · Ischio</div>
+                <div class="what">Séance 4/6 — retour progressif</div>
+              </div>
+              <div class="appt lime">
+                <div class="time">10:30 — 11:00</div>
+                <div class="who">S. Diallo · Bilan</div>
+                <div class="what">Aptitude match samedi</div>
+              </div>
+              <div class="appt">
+                <div class="time">14:00 — 14:45</div>
+                <div class="who">C. Rey · Cheville</div>
+                <div class="what">Première séance post‑entorse</div>
+              </div>
+              <div class="appt lime">
+                <div class="time">16:00 — 17:00</div>
+                <div class="who">Équipe F · Réunion</div>
+                <div class="what">Plan charge — phase prémenstruelle</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 pillars summary -->
+    <div class="pillars reveal">
+      <div class="pillar">
+        <div class="num">01</div>
+        <h6>Mobile‑first</h6>
+        <p>iOS + Android. Pensée pour les vestiaires, les bus de déplacement, les cabinets.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">02</div>
+        <h6>RGPD santé</h6>
+        <p>Hébergement HDS, chiffrement bout en bout, conformité européenne.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">03</div>
+        <h6>Synchro club</h6>
+        <p>Coach, médecin, joueur : trois rôles, une seule source de vérité partagée.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">04</div>
+        <h6>API ouverte</h6>
+        <p>Compatible avec les outils GPS, montres, capteurs et logiciels clubs existants.</p>
+      </div>
+    </div>
+
+    <!-- Module équipe féminine - focus dédié -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:5rem 0 1.5rem;letter-spacing:0.005em;">→ Module équipe féminine · Premier sur le marché</h4>
+    <div class="market-grid reveal">
+      <div class="market-block" style="border-color:rgba(220,187,255,0.3);">
+        <h4 style="color:var(--mauve);">Le <span style="color:var(--lime);">constat</span></h4>
+        <p>90% de la recherche en physiologie du sport a été menée sur des athlètes hommes. Les femmes s'entraînent sur des protocoles qui ne sont pas conçus pour elles. Résultat : 3× plus de ruptures du LCA, des cycles ignorés, des charges mal calibrées.</p>
+        <ul>
+          <li>Suivi du cycle menstruel intégré à la charge d'entraînement</li>
+          <li>Adaptation des séances selon la phase hormonale</li>
+          <li>Prévention spécifique LCA, lombaires, syndrome rotulien</li>
+          <li>Discrétion totale : seul le médecin référent voit le détail</li>
+        </ul>
+      </div>
+      <div class="market-block" style="border-color:rgba(220,187,255,0.3);">
+        <h4 style="color:var(--mauve);">Notre <span style="color:var(--lime);">approche</span></h4>
+        <p>Co‑construit avec une physiologiste du sport spécialisée féminin et trois clubs féminins pilotes. Validation scientifique en cours avec un labo universitaire partenaire.</p>
+        <ul>
+          <li>Schéma hormonal personnalisé pour chaque joueuse</li>
+          <li>Alertes intelligentes phases à risque de blessure</li>
+          <li>Recommandations charge / récupération adaptées</li>
+          <li>Module inclus dans Performance et Élite — sans surcoût</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Roadmap produit -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:5rem 0 1.5rem;letter-spacing:0.005em;">→ Roadmap produit · 18 mois</h4>
+    <div class="spain-flow reveal">
+      <div class="step">
+        <div class="step-num">V1</div>
+        <div class="step-title">Q3 2026 · Pilote</div>
+        <div class="step-desc">App joueur + app staff + dossier centralisé + module féminin. 30 clubs pilotes en pré‑inscription.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">V2</div>
+        <div class="step-title">Q1 2027 · Connect</div>
+        <div class="step-desc">Marketplace praticiens ouverte, matching club ↔ praticien, paiement intégré, premières intégrations capteurs.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">V3</div>
+        <div class="step-title">Q3 2027 · Coach</div>
+        <div class="step-desc">App coach dédiée : aptitude équipe pré‑match, charge d'entraînement, planification, communication interne.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">V4</div>
+        <div class="step-title">Q1 2028 · Scale</div>
+        <div class="step-desc">Extension Espagne, intégrations fédérales, dashboard fédération, exports automatisés.</div>
+      </div>
+    </div>
+
+    <!-- Sécurité & intégrations -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.8rem;text-transform:uppercase;margin:5rem 0 1.5rem;letter-spacing:0.005em;">→ Sécurité, conformité, intégrations</h4>
+    <div class="features-grid reveal">
+      <div class="feature-cell">
+        <div class="feat-icon">S</div>
+        <h5>HDS · Hébergement santé</h5>
+        <p>Données hébergées en France chez un opérateur certifié Hébergeur de Données de Santé. Conformité légale obligatoire pour la santé.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feat-icon">S</div>
+        <h5>RGPD · Bout en bout</h5>
+        <p>Chiffrement AES‑256 au repos et en transit. Consentement granulaire du joueur. Droit d'oubli effectif en 48h.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feat-icon">S</div>
+        <h5>SSO · Connexion club</h5>
+        <p>Single Sign‑On avec les outils existants du club (Notion, Slack, FFF Compet…). Une connexion, plusieurs outils.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feat-icon">S</div>
+        <h5>API · GPS & wearables</h5>
+        <p>Intégration native Catapult, STATSports, Polar, Garmin, Apple Watch. Les données s'agrègent automatiquement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 05 — BRAND ═══════════ -->
+<section class="section brand" id="brand">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-num">05 / DA · Identité visuelle</div>
+      <h2 class="section-title">L'<span class="red">empreinte</span> visuelle.</h2>
+      <p class="section-lead">Une charte construite à la jonction du sport et du soin. Brutaliste sur les titres, douce sur l'usage. Une palette franche, des typos qui prennent position, une direction artistique qui se reconnaît à 30 mètres.</p>
+    </div>
+
+    <!-- Logos -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.5rem;text-transform:uppercase;margin:1rem 0 1.25rem;letter-spacing:0.01em;">→ Logos & déclinaisons</h4>
+    <div class="brand-logos reveal">
+      <div class="logo-cell dark">
+        <div class="brand-logo">PLAY<span class="red">MED.</span></div>
+        <div class="logo-tag">Lockup principal · noir</div>
+      </div>
+      <div class="logo-cell lime">
+        <div class="brand-logo">PLAY<span class="red">MED.</span></div>
+        <div class="logo-tag">Variante lime · accent</div>
+      </div>
+      <div class="logo-cell cream">
+        <div class="brand-logo">PLAY<span class="red">MED.</span></div>
+        <div class="logo-tag">Variante claire · print</div>
+      </div>
+    </div>
+
+    <!-- Palette -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.5rem;text-transform:uppercase;margin:1rem 0 1.25rem;letter-spacing:0.01em;">→ Palette de couleurs</h4>
+    <div class="palette-row reveal">
+      <div class="swatch sw-red">
+        <div>
+          <div class="swatch-role">— Primaire</div>
+          <div class="swatch-name">Red Orange</div>
+        </div>
+        <div class="swatch-hex">#FF4502</div>
+      </div>
+      <div class="swatch sw-mauve">
+        <div>
+          <div class="swatch-role">— Care</div>
+          <div class="swatch-name">Mauve</div>
+        </div>
+        <div class="swatch-hex">#DCBBFF</div>
+      </div>
+      <div class="swatch sw-lime">
+        <div>
+          <div class="swatch-role">— Action</div>
+          <div class="swatch-name">Lime</div>
+        </div>
+        <div class="swatch-hex">#C2FF01</div>
+      </div>
+      <div class="swatch sw-blue">
+        <div>
+          <div class="swatch-role">— Tech</div>
+          <div class="swatch-name">Blue</div>
+        </div>
+        <div class="swatch-hex">#0044FF</div>
+      </div>
+      <div class="swatch sw-black">
+        <div>
+          <div class="swatch-role">— Base</div>
+          <div class="swatch-name">Black</div>
+        </div>
+        <div class="swatch-hex">#000000</div>
+      </div>
+    </div>
+
+    <!-- Typography -->
+    <h4 style="font-family:'Anton',sans-serif;font-size:1.5rem;text-transform:uppercase;margin:1rem 0 1.25rem;letter-spacing:0.01em;">→ Système typographique</h4>
+    <div class="typo-grid reveal">
+      <div class="typo-card t-anton">
+        <div class="role">— Display</div>
+        <div class="name">Anton</div>
+        <div class="sample">Performance never stops.</div>
+      </div>
+      <div class="typo-card t-fg">
+        <div class="role">— Body</div>
+        <div class="name" style="font-family:'Familjen Grotesk',sans-serif;font-weight:700;">Familjen Grotesk</div>
+        <div class="sample">Une plateforme pensée pour le terrain et pour les vestiaires. Simple, rigoureuse, humaine.</div>
+      </div>
+      <div class="typo-card t-mono">
+        <div class="role">— Mono</div>
+        <div class="name" style="font-family:'DM Mono',monospace;">DM Mono</div>
+        <div class="sample">→ STATS · 84% Apte · 16% Off · ROI &lt; 1 mois</div>
+      </div>
+    </div>
+
+    <!-- Video promo -->
+    <div class="video-section reveal">
+      <div class="video-h">→ Vidéo promo <span class="red">officielle</span></div>
+      <p style="font-size:0.95rem;color:var(--muted);max-width:680px;line-height:1.6;margin-bottom:2rem;">Premier film de marque PlayMed. 49 secondes pour planter le décor : un constat, une solution, une promesse. Direction artistique cohérente avec la charte — dominante noir, accent lime sur les punchlines, red‑orange sur les chocs émotionnels.</p>
+
+      <div class="video-frame">
+        <video
+          controls
+          preload="metadata"
+          poster="playmed-video-poster.jpg"
+          playsinline>
+          <source src="playmed-video.mp4" type="video/mp4">
+          Ton navigateur ne supporte pas la lecture vidéo HTML5.
+        </video>
+        <div class="video-meta">
+          <span>→ PlayMed · Film de marque</span>
+          <span class="duration">0:49</span>
+        </div>
+      </div>
+
+      <!-- Notes DA vidéo -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--grey-line);border:1px solid var(--grey-line);margin-top:1rem;">
+        <div style="background:var(--black-card);padding:1.25rem;">
+          <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--lime);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;">→ Format</div>
+          <div style="font-size:0.85rem;color:var(--muted);line-height:1.55;">16:9 paysage et 9:16 portrait — pour LinkedIn, Instagram et présentations jury.</div>
+        </div>
+        <div style="background:var(--black-card);padding:1.25rem;">
+          <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--lime);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;">→ Motion</div>
+          <div style="font-size:0.85rem;color:var(--muted);line-height:1.55;">Animations spring rapide, transitions hard cut. Pas de fades lents — l'énergie d'un vestiaire avant le match.</div>
+        </div>
+        <div style="background:var(--black-card);padding:1.25rem;">
+          <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--lime);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;">→ Sound</div>
+          <div style="font-size:0.85rem;color:var(--muted);line-height:1.55;">Beat sourd montant, sound design discret sur les transitions clés, voix optionnelle pour la version 30 sec radio.</div>
+        </div>
+        <div style="background:var(--black-card);padding:1.25rem;">
+          <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--lime);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;">→ Usage</div>
+          <div style="font-size:0.85rem;color:var(--muted);line-height:1.55;">Hero web, pré‑roll YouTube, présentations investisseurs, démarchage clubs, support de cours M2.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tone of voice -->
+    <div class="tone-grid reveal">
+      <div class="tone-block">
+        <h5>→ Ton de marque</h5>
+        <ul>
+          <li>Direct. On ne tourne pas autour des phrases.</li>
+          <li>Terrain. On parle vestiaire avant de parler corporate.</li>
+          <li>Sérieux mais pas solennel. On reste humain.</li>
+          <li>Performance et care, sans choisir entre les deux.</li>
+        </ul>
+      </div>
+      <div class="tone-block dark">
+        <h5>→ <span class="lime">Direction artistique</span></h5>
+        <ul>
+          <li>Dominante noir + crème, accent lime sur les punchlines.</li>
+          <li>Typo Anton skewée pour le mouvement athlétique.</li>
+          <li>Photo : grain, contrastes durs, vestiaires et cabinets.</li>
+          <li>Motion : spring sur les apparitions, jamais de fade lent.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="foot-logo">PLAY<span class="red">MED.</span></div>
+  <div class="foot-tag">Health × Performance × Sport.<br>La passerelle santé du sport semi‑pro.</div>
+  <div class="foot-meta">
+    <span>© 2026 PlayMed</span>
+    <span>Master 2 · Marketing Digital</span>
+    <span>Projet entreprise · Pilote Q3 2026</span>
+  </div>
+</footer>
+
+<script>
+  // ─── PROGRESS BAR ───
+  const progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    progressBar.style.width = pct + '%';
+  });
+
+  // ─── REVEAL ON SCROLL ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── TABS ───
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + target).classList.add('active');
+    });
+  });
+
+  // ─── KPI counter animation ───
+  const counters = document.querySelectorAll('.kpi-value, .spain-stat-value');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '0';
+        e.target.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          e.target.style.transition = 'all 0.7s cubic-bezier(.2,.7,.2,1)';
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, 80);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  counters.forEach(c => counterObs.observe(c));
+</script>
+
+</body>
+</html>
